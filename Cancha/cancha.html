@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PANINI DUEL</title>
+  <link rel="stylesheet" href="cancha.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-title">PANINI <span>DUEL</span></div>
+    <div class="scoreboard">
+      <div class="score-block">
+        <div class="player-label">TÚ</div>
+        <div class="wins">3</div>
+      </div>
+      <div class="score-divider">—</div>
+      <div class="score-block">
+        <div class="player-label">RIVAL</div>
+        <div class="wins">1</div>
+      </div>
+    </div>
+    <div class="round-info">RONDA 5 / 5</div>
+  </div>
+
+
+  <!-- MODAL SELECTOR DE ATRIBUTO -->
+  <div id="attr-selector">
+    <div class="attr-modal">
+      <button class="attr-modal-close" onclick="cerrarSelector()">✕</button>
+      <div class="attr-modal-label">SELECCIONA UN ATRIBUTO</div>
+      <div class="attr-modal-title">¿CON QUÉ ATACAS?</div>
+      <div class="attr-modal-btns">
+        <div onclick="elegirAtributo('vel')">⚡ VELOCIDAD</div>
+        <div onclick="elegirAtributo('tir')">🎯 TIRO</div>
+        <div onclick="elegirAtributo('pas')">🎲 PASE</div>
+        <div onclick="elegirAtributo('reg')">🪄 REGATEO</div>
+      </div>
+      <div class="attr-modal-hint">EL RIVAL NO PUEDE VER TU ELECCIÓN</div>
+    </div>
+  </div>
+
+  <!-- HAND JUGADOR -->
+  <div class="hand player">
+    <div class="hand-label">TU MANO</div>
+
+    <div class="card-slot active">
+      <div class="card-inner">
+        <div class="card-front">
+            <span class="card-pos-badge">DEL</span>
+        </div>
+        <div class="card-back">
+            <div class="card-back-name">J. CUADRADO</div>
+            <div class="attr-row"><span class="attr-name">VELOCIDAD</span><span class="attr-val"></span></div>
+            <div class="attr-row"><span class="attr-name">TIRO</span><span class="attr-val">82</span></div>
+            <div class="attr-row"><span class="attr-name">PASE</span><span class="attr-val">45</span></div>
+            <div class="attr-row"><span class="attr-name">REGATEO</span><span class="attr-val">74</span></div>
+            <div class="attr-row"><span class="attr-name">DRIBBLING</span><span class="attr-val">91</span></div>
+            <div class="attr-row"><span class="attr-name">PASE</span><span class="attr-val">85</span></div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="card-slot">
+      <div class="card-inner">
+        <div class="card-front">
+            <span class="card-pos-badge">DEL</span>
+        </div>
+        <div class="card-back">
+            <div class="card-back-name">J. CUADRADO</div>
+            <div class="attr-row"><span class="attr-name">VELOCIDAD</span><span class="attr-val"></span></div>
+            <div class="attr-row"><span class="attr-name">PATEO</span><span class="attr-val">82</span></div>
+            <div class="attr-row"><span class="attr-name">DEFENSA</span><span class="attr-val">45</span></div>
+            <div class="attr-row"><span class="attr-name">FUERZA</span><span class="attr-val">74</span></div>
+            <div class="attr-row"><span class="attr-name">DRIBBLING</span><span class="attr-val">91</span></div>
+            <div class="attr-row"><span class="attr-name">PASE</span><span class="attr-val">85</span></div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="card-slot">
+      <div class="card-inner">
+        <div class="card-front">
+            <span class="card-pos-badge">DEL</span>
+        </div>
+        <div class="card-back">
+            <div class="card-back-name">J. CUADRADO</div>
+            <div class="attr-row"><span class="attr-name">VELOCIDAD</span><span class="attr-val">88</span></div>
+            <div class="attr-row"><span class="attr-name">PATEO</span><span class="attr-val">82</span></div>
+            <div class="attr-row"><span class="attr-name">DEFENSA</span><span class="attr-val">45</span></div>
+            <div class="attr-row"><span class="attr-name">FUERZA</span><span class="attr-val">74</span></div>
+            <div class="attr-row"><span class="attr-name">DRIBBLING</span><span class="attr-val">91</span></div>
+            <div class="attr-row"><span class="attr-name">PASE</span><span class="attr-val">85</span></div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <div class="card-slot">
+      <div class="card-inner">
+        <div class="card-front">
+            <span class="card-pos-badge">DEL</span>
+        </div>
+        <div class="card-back">
+            <div class="card-back-name">J. CUADRADO</div>
+            <div class="attr-row"><span class="attr-name">VELOCIDAD</span><span class="attr-val">88</span></div>
+            <div class="attr-row"><span class="attr-name">PATEO</span><span class="attr-val">82</span></div>
+            <div class="attr-row"><span class="attr-name">DEFENSA</span><span class="attr-val">45</span></div>
+            <div class="attr-row"><span class="attr-name">FUERZA</span><span class="attr-val">74</span></div>
+            <div class="attr-row"><span class="attr-name">DRIBBLING</span><span class="attr-val">91</span></div>
+            <div class="attr-row"><span class="attr-name">PASE</span><span class="attr-val">85</span></div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="card-slot">
+      <div class="card-inner">
+        <div class="card-front">
+            <span class="card-pos-badge">DEL</span>
+        </div>
+        <div class="card-back">
+            <div class="card-back-name">J. CUADRADO</div>
+            <div class="attr-row"><span class="attr-name">VELOCIDAD</span><span class="attr-val">88</span></div>
+            <div class="attr-row"><span class="attr-name">PATEO</span><span class="attr-val">82</span></div>
+            <div class="attr-row"><span class="attr-name">DEFENSA</span><span class="attr-val">45</span></div>
+            <div class="attr-row"><span class="attr-name">FUERZA</span><span class="attr-val">74</span></div>
+            <div class="attr-row"><span class="attr-name">DRIBBLING</span><span class="attr-val">91</span></div>
+            <div class="attr-row"><span class="attr-name">PASE</span><span class="attr-val">85</span></div>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+
+  <!-- CAMPO CENTRAL -->
+  <div class="field">
+    <div class="pitch">
+      <div class="center-dot"></div>
+
+      <div class="field-top">
+        <div class="field-owner-label">ZONA RIVAL</div>
+        <div class="goal-area"><span>PORTERÍA</span></div>
+      </div>
+
+      <div class="battle-area">
+        <div class="battle-card opponent-bc">
+          <div class="bc-label">RIVAL</div>
+          <div class="bc-icon">?</div>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="battle-card player-bc">
+          <div class="bc-label">TÚ</div>
+          <div class="bc-icon bc-icon--player">★</div>
+        </div>
+      </div>
+
+      <div class="attr-display">
+        <div class="attr-label">ATRIBUTO EN DISPUTA</div>
+        <div class="attr-value">VELOCIDAD</div>
+        <div class="attr-sub">ELEGIDO POR EL JUGADOR · RONDA 5</div>
+      </div>
+      <button class="btn-empezar" onclick="gestionarRonda()">EMPEZAR</button>
+
+      <!-- NUEVO: panel de reglas, ocupa el espacio libre de la cancha -->
+      <div class="rules-panel">
+        <div class="rules-title">CÓMO SE JUEGA</div>
+        <ul class="rules-list">
+          <li>Cada jugador tiene <b>5 cartas</b>. En cada ronda eliges una de tu mano.</li>
+          <li>Quien tenga el turno elige el <b>atributo</b> a comparar: velocidad, tiro, pase o regateo.</li>
+          <li>Gana la ronda quien tenga el <b>valor más alto</b> en ese atributo. Si empatan, el turno no cambia.</li>
+          <li>El <b>ganador de la ronda</b> elige el atributo en la siguiente ronda.</li>
+          <li>El juego dura <b>5 rondas</b>. Gana quien haya ganado más rondas al final.</li>
+        </ul>
+      </div>
+
+      <div class="field-bottom">
+        <div class="goal-area"><span>PORTERÍA</span></div>
+        <div class="field-owner-label">TU ZONA</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HAND RIVAL -->
+  <div class="hand opponent">
+    <div class="hand-label">MANO RIVAL</div>
+    <div class="card-slot"><div class="card-num">1</div></div>
+    <div class="card-slot"><div class="card-num">2</div></div>
+    <div class="card-slot"><div class="card-num">3</div></div>
+    <div class="card-slot"><div class="card-num">4</div></div>
+    <div class="card-slot"><div class="card-num">5</div></div>
+  </div>
+
+  <!-- RONDAS -->
+  <div class="round-strip">
+    <span class="round-label">RONDAS</span>
+    <div class="round-pip done"></div>
+    <div class="round-pip done"></div>
+    <div class="round-pip done"></div>
+    <div class="round-pip done"></div>
+    <div class="round-pip current"></div>
+  </div>
+
+</div>
+<script type="module" src="scripts/game.js"></script>
+
+</body>
+</html>

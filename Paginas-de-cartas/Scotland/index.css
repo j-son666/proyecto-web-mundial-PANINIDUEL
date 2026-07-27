@@ -1,0 +1,311 @@
+*{
+box-sizing: border-box;
+    --color-shapeSuperior:#02438d;
+    --color-shapeInferior:#007fc0;
+    --color-shape-LateralSup:#e3e556;
+    --color-shape-LateralInf:#f09500;
+    --color-Num6: #e3e556;
+    --color-Num2:#f09500;
+    --WE-ARE:#007fc0;
+    --country:#02438d;
+    --color-beside-flag:#007fc0;
+    --size-font-flag:2vw;
+
+
+    /*Cartas de jugador*/
+    --card-player1:url(Imagenes/Players/jugador_01.jpg);
+    --card-player2:url(Imagenes/Players/jugador_02.jpg);
+    --card-player3:url(Imagenes/Players/jugador_04.jpg);
+    --card-player4:url(Imagenes/Players/jugador_05.jpg);
+    --card-player5:url(Imagenes/Players/jugador_06.jpg);
+    --card-player6:url(Imagenes/Players/jugador_07.jpg);
+    --card-player7:url(Imagenes/Players/jugador_08.jpg);
+    --card-player8:url(Imagenes/Players/jugador_09.jpg);
+    --card-player9:url(Imagenes/Players/jugador_10.jpg);
+    --card-player10:url(Imagenes/Players/jugador_11.jpg);
+    --card-player11:url(Imagenes/Players/jugador_12.jpg);
+    --card-player12:url(Imagenes/Players/jugador_03.jpg);
+
+    /*Banderas de grupo*/
+    --flag-group1:url(Imagenes/Flags/Flag_of_Brazil.svg.png);
+    --flag-group2:url(Imagenes/Flags/Flag_of_Morocco.svg.png);
+    --flag-group3:url(Imagenes/Flags/Flag_of_Haiti.svg.png);
+    --flag-group4:url(Imagenes/Flags/Flag_of_Scotland.svg.png);
+
+
+}
+body{
+    margin: 0;
+    overflow-y: auto;
+    font-family: sans-serif;
+
+}
+.buttons{
+    width: 100%;
+    display: flex;
+    position: absolute;
+    z-index: 5;
+    justify-content: space-between;
+    padding: 10px;
+}
+.buttons__button{
+    font-size: 2.5vw;
+    color:var(--country);
+    font-weight: bolder;
+    font-family: FWC26-mid;
+    text-decoration: none;
+}
+.buttons__button::first-letter{
+    color: var(--WE-ARE);
+}
+
+/*--------------------------------*/
+.background{
+    background-color: #FFFFFF;
+    position: absolute;
+}
+.background__shape-container{
+    width: 80%;
+    height: 100vh;
+    position: fixed;
+    background-color:transparent;
+    bottom: 80vh;
+    left:20vw;
+    z-index: 1;
+}
+.shape{
+    margin: auto;
+    width: inherit;
+    height: inherit;
+}
+.shape-sup{
+    background-color:var(--color-shapeSuperior);
+    border-radius: 0 30vw 0 25vw;
+}
+
+.shape-inf{
+    background-color:var(--color-shapeInferior);
+    border-radius: 40vw 0 55vw 0;  
+}
+
+
+/*LATERAL*/
+.background__lateral-shape{
+    width: 30%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    position: fixed;
+    left: 70%;
+}
+
+.lateral-shape__sup{
+    
+    background-color: var(--color-shape-LateralSup);
+    height: 20vh;
+}
+.lateral-shape__inf{
+    height: 100vh;
+    background-color:var(--color-shape-LateralInf);
+}
+
+
+/*NUMEROS*/
+
+
+.background__numbers{
+    margin: auto;
+    font-family: FWC26;
+    font-size: 15vw;
+    letter-spacing: 80px;
+    position: relative;
+    top: 20vw;
+    color:var(--color-Num6);
+}
+.background__numbers::first-letter{
+    color: var(--color-Num2);
+}
+
+
+
+
+/*---------------------------------------------*/
+
+.content-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+    position: relative;
+    z-index: 3;
+}
+
+.content-grid__page{ 
+    justify-content: center;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, 12.4vw);   /*13vw*/
+    grid-template-rows: repeat(3, 35vh);
+    gap: 20px;
+}
+.page1{
+    box-shadow: inset -20px 0 30px rgba(0,0,0,0.4);
+}
+.page2{
+    box-shadow: inset 20px 0 30px rgba(0,0,0,0.4);
+
+}
+
+
+
+.card-title{
+    padding: 25px;
+    grid-area: span 1/span 3;
+}
+.card-group{
+    grid-area: span 1/ span 2;
+    display: grid;
+    grid-template-columns: repeat(2, 9vw);
+    grid-template-rows: repeat(2, 11vh );
+    padding: 2vw;
+    gap:20px;
+}
+
+
+
+.flag-group{
+    background-color: #fff;
+    border-radius:0 1vw 0 0 ;
+}
+.flag-group h3{
+    writing-mode: vertical-lr;
+    margin: 0;
+    color: #ffff;
+    background-color: #000;
+    height: 100%;
+    text-align: center;
+}
+
+
+
+.content-grid__title{
+    color: var(--WE-ARE);
+    font-family: FWC26;
+    font-size: 3.4vw;
+    margin: 0;
+}
+.content-grid__country{
+    color:var(--country);
+    margin: 0;
+    font-family: FWC26-mid;
+    letter-spacing: 7px;
+    font-size: 4vw;
+}
+.title-img{
+    width:25%;
+    margin-right: 10px;
+}
+.title-div{
+    display: flex;
+    align-items: center;
+    width: 95%;
+}
+.flag-title{
+    color: var(--color-beside-flag);
+    font-size: var(--size-font-flag);
+    font-family:bebasN;
+    max-width: 20vw;
+    word-break: break-word;
+}
+
+
+
+
+
+/*childs para fotos*/
+/*pagina 1*/
+.content-grid__grid-card{
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    border: 10px solid var(--country);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.content-grid__grid-card:hover{
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.page1 .content-grid__grid-card:nth-child(1){
+    border: none;
+}
+.page1 .content-grid__grid-card:nth-child(1):hover{
+    transform: scale(1);
+    box-shadow: none;
+}
+.page1 .content-grid__grid-card:nth-child(2){
+    background-image: var(--card-player1);
+}
+.page1 .content-grid__grid-card:nth-child(3){
+    background-image: var(--card-player2);
+}
+.page1 .content-grid__grid-card:nth-child(4){
+    background-image: var(--card-player3);
+}
+.page1 .content-grid__grid-card:nth-child(5){
+    background-image: var(--card-player4);
+}
+.page1 .content-grid__grid-card:nth-child(6){
+    background-image: var(--card-player5);
+}
+
+/*pagina 2*/
+.page2 .content-grid__grid-card:nth-child(1){
+    background-image: var(--card-player6);
+}
+.page2 .content-grid__grid-card:nth-child(2){
+    background-image: var(--card-player7);
+}
+.page2 .content-grid__grid-card:nth-child(3){
+    background-image: var(--card-player8);
+}
+.page2 .content-grid__grid-card:nth-child(4){
+    background-image: var(--card-player9);
+}
+.page2 .content-grid__grid-card:nth-child(5){
+    background-image: var(--card-player10);
+}
+.page2 .content-grid__grid-card:nth-child(6){
+    background-image: var(--card-player11);
+}
+.page2 .content-grid__grid-card:nth-child(7){
+    border: none;
+}
+.page2 .content-grid__grid-card:nth-child(7):hover{
+    transform: scale(1);
+    box-shadow: none;
+}
+.page2 .content-grid__grid-card:nth-child(8){
+    background-image: var(--card-player12);
+}
+
+/*Banderas de grupo*/
+.flag-group{
+    background-size: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.flag-group:hover{
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.flag-group:nth-child(1){
+    background-image:var(--flag-group1) ;
+}
+.flag-group:nth-child(2){
+    background-image:var(--flag-group2) ;
+}
+.flag-group:nth-child(3){
+    background-image:var(--flag-group3) ;
+}
+.flag-group:nth-child(4){
+    background-image:var(--flag-group4) ;
+}

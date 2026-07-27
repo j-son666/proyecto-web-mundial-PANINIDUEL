@@ -1,0 +1,625 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Bebas Neue', sans-serif;
+  background: linear-gradient(160deg, #0a1a6b 0%, #1a3aad 40%, #c8102e 100%);
+  min-height: 100vh;
+  padding: 16px;
+}
+
+/* ── LAYOUT ── */
+.layout {
+  display: grid;
+  /* antes 200px 1fr 200px (una sola columna de cartas apiladas).
+     Ahora cada mano es una grilla de 2 columnas, así que ensanchamos
+     las columnas laterales para que las cartas quepan bien en pareja. */
+  grid-template-columns: 320px 1fr 320px;
+  grid-template-rows: auto auto auto;
+  /* CLAVE: por defecto el grid estira cada celda a la altura de la más alta de su fila.
+     La mano de 5 cartas es mucho más alta que la cancha, así que el campo se estiraba
+     para igualarla. Con align-items: start, cada celda usa solo su altura real. */
+  align-items: start;
+  gap: 12px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+/* ── HEADER ── */
+.header {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 12px;
+  border-bottom: 2px solid yellow;
+}
+
+.header-title {
+  color: #fff;
+  font-size: 2.2rem;
+  letter-spacing: 3px;
+}
+
+.header-title span {
+  color: yellow;
+}
+
+.round-info {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+/*MODAL*/
+
+#attr-selector {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+}
+
+.attr-modal {
+  background: linear-gradient(160deg, #0a1a6b, #1a3aad);
+  border: 2px solid rgba(255, 255, 0, 0.35);
+  border-radius: 14px;
+  padding: 28px 32px;
+  min-width: 320px;
+  text-align: center;
+  position: relative;
+}
+.attr-modal-close {
+  position: absolute;
+  top: 10px; right: 14px;
+  background: none; border: none;
+  color: rgba(255,255,255,0.35);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.attr-modal-label {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  margin-bottom: 4px;
+}
+.attr-modal-title {
+  color: yellow;
+  font-size: 1.6rem;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+.attr-modal-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.attr-modal-btns div {
+  background: rgba(10,26,107,0.6);
+  border: 1.5px solid rgba(255,255,0,0.3);
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  padding: 10px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.attr-modal-btns div:hover {
+  background: rgba(255,255,0,0.12);
+  border-color: yellow;
+}
+.attr-modal-hint {
+  color: rgba(255,255,255,0.2);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  margin-top: 16px;
+}
+
+/* ── SCOREBOARD ── */
+.scoreboard {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.score-block {
+  text-align: center;
+}
+
+.player-label {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+.wins {
+  font-size: 3rem;
+  color: yellow;
+  line-height: 1;
+}
+
+.score-divider {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 2rem;
+}
+
+/* ── MANOS ── */
+.hand {
+  /* antes: display:flex; flex-direction:column (una sola columna apilada).
+     Ahora: grilla de 2 columnas x 3 filas (la 5ª carta deja el último
+     hueco vacío). */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, auto);
+  gap: 8px;
+}
+
+.hand-label {
+  grid-column: 1 / -1;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+/* ── CARD SLOT ── */
+.card-slot {
+  width: 100%;
+  aspect-ratio: 2.5 / 3.5;
+  background: rgba(10, 44, 110, 0.7);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-slot:hover {
+  transform: scale(1.04);
+  border-color: rgba(255, 255, 0, 0.5);
+}
+
+.card-slot.active {
+  border: 2px solid yellow;
+  box-shadow: 0 0 0 2px rgba(255, 255, 0, 0.2);
+}
+
+.card-num {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 2rem;
+}
+
+.card-pos-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(232, 184, 0, 0.15);
+  border: 1px solid rgba(232, 184, 0, 0.4);
+  color: #e8b800;
+  font-size: 0.7rem;
+  padding: 2px 5px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.card-name {
+  color: #fff;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-align: center;
+  padding: 0 4px;
+}
+
+.card-team {
+  color: yellow;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+
+
+
+
+/*FLIPCARD*/
+.card-slot {
+    perspective: 1000px;
+    background: none !important;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+    border-radius: 10px;
+}
+
+.card-slot:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card-front {
+    background-color: rgba(10, 44, 110, 0.7);
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+}
+
+.card-back {
+    background: linear-gradient(160deg, #0a1a6b, #1a3aad);
+    border: 1.5px solid rgba(255, 255, 0, 0.3);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px;
+    gap: 5px;
+}
+
+.card-back .attr-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 3px 0;
+}
+.attr-row:hover{
+  transform:scale(1.1);
+}
+
+.card-back .attr-name {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+}
+
+.card-back .attr-val {
+    color: yellow;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.card-back .card-back-name {
+    color: #fff;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(255,255,0,0.3);
+    padding-bottom: 4px;
+}
+
+/* Cartas del rival */
+.hand.opponent .card-slot {
+  background: rgba(180, 10, 40, 0.25);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.hand.opponent .card-slot:hover {
+  border-color: rgba(255, 80, 80, 0.5);
+}
+
+/* ── CAMPO ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pitch {
+  flex: 1;
+  width: 100%;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(10, 80, 30, 0.85) 0px,
+    rgba(10, 80, 30, 0.85) 28px,
+    rgba(14, 100, 40, 0.85) 28px,
+    rgba(14, 100, 40, 0.85) 56px
+  );
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Antes: justify-content: space-between + min-height fijo → como .pitch se estira
+     para llenar toda la altura del campo, ese espacio libre se repartía entre
+     TODOS los hijos (incluyendo battle-area / atributo / botón), separándolos mucho.
+     Ahora: agrupamos esos tres pegados arriba con un gap chico, y solo field-bottom
+     se empuja al fondo (ver .field-bottom { margin-top: auto }). */
+  justify-content: flex-start;
+  padding: 14px 12px;
+  gap: 16px;
+  min-height: 0;
+  overflow: visible;
+}
+
+/* línea de medio campo */
+.pitch::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-50%);
+}
+
+/* círculo central */
+.pitch::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.center-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+/* ── ZONAS CAMPO ── */
+.field-top,
+.field-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px; /* antes 6px */
+  z-index: 2;
+  width: 100%;
+}
+
+.field-owner-label {
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 0.6rem; /* antes 0.65rem */
+  letter-spacing: 3px;
+}
+
+.goal-area {
+  width: 55%;
+  height: 18px; /* antes 28px */
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.goal-area span {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 0.6rem; /* antes 0.65rem */
+  letter-spacing: 2px;
+}
+
+/* ── ÁREA DE BATALLA ── */
+.battle-area {
+  display: flex;
+  gap: 24px; /* más espacio, cartas más grandes */
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.battle-card {
+  width: 170px; /* antes 140px */
+  aspect-ratio: 2.5 / 3.5;
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.battle-card.player-bc {
+  border-color: rgba(255, 255, 0, 0.35);
+}
+
+.battle-card.opponent-bc {
+  border-color: rgba(255, 80, 80, 0.35);
+}
+
+.bc-label {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+}
+
+.bc-icon {
+  color: rgba(255, 100, 100, 0.4);
+  font-size: 3rem; /* antes 2.6rem, acorde a la carta más grande */
+}
+
+.bc-icon--player {
+  color: rgba(255, 255, 0, 0.4);
+}
+
+.vs-badge {
+  color: #fff;
+  font-size: 1.6rem; /* antes 1.8rem */
+  opacity: 0.5;
+  letter-spacing: 2px;
+}
+
+/* ── ATRIBUTO ── */
+.attr-display {
+  background: rgba(0, 0, 0, 0.55);
+  border: 1.5px solid rgba(255, 255, 0, 0.3);
+  border-radius: 10px;
+  padding: 6px 16px; /* antes 10px 18px */
+  text-align: center;
+  min-width: 220px;
+}
+
+.attr-label {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.65rem; /* antes 0.7rem */
+  letter-spacing: 3px;
+}
+
+.attr-value {
+  color: yellow;
+  font-size: 1.3rem; /* antes 1.6rem */
+  letter-spacing: 2px;
+}
+
+.attr-sub {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.6rem; /* antes 0.65rem */
+  letter-spacing: 2px;
+}
+
+/* ── RONDAS ── */
+.round-strip {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.round-label {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  margin: 0 8px;
+}
+
+.round-pip {
+  width: 28px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.round-pip.done {
+  background: yellow;
+}
+
+.round-pip.current {
+  background: rgba(255, 255, 0, 0.5);
+}
+
+
+.btn-empezar {
+  background: yellow;
+  border: none;
+  border-radius: 8px;
+  color: #0a1a6b;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.15rem; /* antes 1.4rem */
+  letter-spacing: 4px;
+  padding: 8px 26px; /* antes 12px 32px */
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  z-index: 2;
+}
+
+.btn-empezar:hover {
+  background: #ffe033;
+  transform: scale(1.03);
+}
+
+.btn-empezar:active {
+  transform: scale(0.97);
+}
+
+/* ── PANEL DE REGLAS (ocupa el espacio libre de la cancha) ── */
+.rules-panel {
+  flex: 1;
+  width: 100%;
+  max-width: 380px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 10px 16px;
+  z-index: 2;
+  overflow-y: auto;
+}
+
+.rules-title {
+  color: yellow;
+  font-size: 0.95rem;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.rules-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rules-list li {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  line-height: 1.35;
+  padding-left: 16px;
+  position: relative;
+}
+
+.rules-list li::before {
+  content: '⚽';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 0.65rem;
+}
+
+.rules-list li b {
+  color: yellow;
+  letter-spacing: 1px;
+}

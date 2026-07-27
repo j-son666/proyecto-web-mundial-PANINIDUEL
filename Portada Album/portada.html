@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PANINI DUEL 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="portada.css">
+    <link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+
+    <div class="player-selection filtro">
+        <div class="selection-section">
+            <div class="selected-card" id="card1">1</div>
+            <div class="selected-card" id="card2">2</div>
+            <div class="selected-card" id="card3">3</div>
+            <div class="selected-card" id="card4">4</div>
+            <div class="selected-card" id="card5">5</div>
+            <div class="selected-card sel-buttons-group">
+                <button class="sel-btn" id="exit-selector">Salir</button>
+                <button class="sel-btn btn--modo1" id="mode-1">Modo 1</button>
+                <button class="sel-btn btn--modo2" id="mode-2">Modo 2</button>
+                <button class="sel-btn btn--modo3" id="mode-3">Modo 3</button>
+            </div>
+        </div>
+
+
+        <div class="selection-section">
+
+            <div class="selection-list_template">
+                <input type="search" id="buscador" name="buscador" placeholder="Digite el jugador o equipo...">
+                <ul id="selection-list">
+                    
+                    <li class="selection-item">
+                        <div class="selection-item__info">
+                            <h2>Nombre</h2>
+                            <h3>Equipo</h3>
+                        </div>
+                        <span class="selection-item__pos">DEF</span>
+                    </li>                    
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ===== NAV ===== -->
+    <nav class="top-nav">
+        <span class="brand">PANINI <em>DUEL</em></span>
+        <div class="nav-links">
+            <a href="#como-jugar">Cómo jugar</a>
+            <a href="#album">Álbum</a>
+        </div>
+    </nav>
+
+
+    <!-- ===== HERO: EL JUEGO ===== -->
+    <header class="hero">
+        <div class="hero-copy">
+            <p class="hero-eyebrow">MUNDIAL 2026 · JUEGO DE CARTAS</p>
+            <h1 class="hero-title">ARMA TU <span>ONCE</span> IDEAL</h1>
+            <p class="hero-sub">Elige 5 cartas, escoge un modo de juego y demuestra que tu selección es la mejor del mundial. Cada partida es un álbum vivo.</p>
+            <div class="hero-actions">
+                <div class="game-logo sel-btn" id="enter-selector">
+                    <img id="logo" src="Imagenes/Game-logo/panini_duel_logo.png" alt="Panini Duel">
+                    <span class="cta-text">JUGAR AHORA</span>
+                </div>
+                <a href="#album" class="cta-secondary">Ver el álbum →</a>
+            </div>
+        </div>
+
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <defs>
+                <symbol id="fan-card-player" viewBox="0 0 64 64">
+                    <circle cx="32" cy="16" r="10"/>
+                    <path d="M32 28c-12 0-20 8-20 20v6h40v-6c0-12-8-20-20-20z"/>
+                </symbol>
+            </defs>
+        </svg>
+
+        <div class="card-fan" aria-hidden="true">
+            <div class="fan-card fan-card--1">
+                <div class="fan-card__top">
+                    <span class="fan-card__rating">84</span>
+                    <span class="fan-card__flag flag-argentina"></span>
+                </div>
+                <svg class="fan-card__icon"><use href="#fan-card-player"></use></svg>
+                <span class="fan-card__pos">DEF</span>
+            </div>
+            <div class="fan-card fan-card--2">
+                <div class="fan-card__top">
+                    <span class="fan-card__rating">88</span>
+                    <span class="fan-card__flag flag-france"></span>
+                </div>
+                <svg class="fan-card__icon"><use href="#fan-card-player"></use></svg>
+                <span class="fan-card__pos">MED</span>
+            </div>
+            <div class="fan-card fan-card--3">
+                <div class="fan-card__top">
+                    <span class="fan-card__rating">91</span>
+                    <span class="fan-card__flag flag-brazil"></span>
+                </div>
+                <svg class="fan-card__icon"><use href="#fan-card-player"></use></svg>
+                <span class="fan-card__pos">DEL</span>
+            </div>
+            <div class="fan-card fan-card--4">
+                <div class="fan-card__top">
+                    <span class="fan-card__rating">86</span>
+                    <span class="fan-card__flag flag-germany"></span>
+                </div>
+                <svg class="fan-card__icon"><use href="#fan-card-player"></use></svg>
+                <span class="fan-card__pos">POR</span>
+            </div>
+            <div class="fan-card fan-card--5">
+                <div class="fan-card__top">
+                    <span class="fan-card__rating">85</span>
+                    <span class="fan-card__flag flag-spain"></span>
+                </div>
+                <svg class="fan-card__icon"><use href="#fan-card-player"></use></svg>
+                <span class="fan-card__pos">MED</span>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ===== CÓMO JUGAR ===== -->
+    <section class="how-to-play" id="como-jugar">
+        <div class="step">
+            <span class="step-n">01</span>
+            <h3>Elige tus 5 cartas</h3>
+            <p>Busca jugadores por nombre o equipo y arma tu alineación de titulares.</p>
+        </div>
+        <div class="step">
+            <span class="step-n">02</span>
+            <h3>Selecciona el modo</h3>
+            <p>Modo 1, 2 o 3: cada uno cambia las reglas del duelo.</p>
+        </div>
+        <div class="step">
+            <span class="step-n">03</span>
+            <h3>Compite</h3>
+            <p>Enfrenta tu equipo y descubre quién arma el mejor mundial.</p>
+        </div>
+    </section>
+
+
+    <!-- ===== ÁLBUM (SECUNDARIO) ===== -->
+    <section class="album-section" id="album">
+        <div class="album-header">
+            <h2>Álbum Mundial 2026</h2>
+            <p>49 selecciones. Explora cada plantilla antes de armar tu equipo.</p>
+        </div>
+
+        <div class="album-strip">
+            <a class="album-item flag-mexico" target="_blank" href="../Paginas-de-cartas/México/index.html"><span>MEXICO</span></a>
+            <a class="album-item flag-south-africa" target="_blank" href="../Paginas-de-cartas/South Africa/index.html"><span>SOUTH AFRICA</span></a>
+            <a class="album-item flag-korea" target="_blank" href="../Paginas-de-cartas/Korea/index.html"><span>SUR KOREA</span></a>
+            <a class="album-item flag-czechia" target="_blank" href="../Paginas-de-cartas/Repúblic Checa/index.html"><span>CZECHIA</span></a>
+            <a class="album-item flag-canada" target="_blank" href="../Paginas-de-cartas/Canada/index.html"><span>CANADA</span></a>
+            <a class="album-item flag-bosnia" target="_blank" href="../Paginas-de-cartas/Bosnia y Herzegovina/index.html"><span>BOSNIA</span></a>
+            <a class="album-item flag-qatar" target="_blank" href="../Paginas-de-cartas/Qatar/index.html"><span>QATAR</span></a>
+            <a class="album-item flag-switzerland" target="_blank" href="../Paginas-de-cartas/Suiza/index.html"><span>SWITZERLAND</span></a>
+            <a class="album-item flag-brazil" target="_blank" href="../Paginas-de-cartas/Brazil/index.html"><span>BRAZIL</span></a>
+            <a class="album-item flag-morocco" target="_blank" href="../Paginas-de-cartas/Marruecos/index.html"><span>MOROCCO</span></a>
+            <a class="album-item flag-haiti" target="_blank" href="../Paginas-de-cartas/Haití/index.html"><span>HAITI</span></a>
+            <a class="album-item flag-scotland" target="_blank" href="../Paginas-de-cartas/Scotland/index.html"><span>SCOTLAND</span></a>
+            <a class="album-item flag-usa" target="_blank" href="../Paginas-de-cartas/U.S.A/index.html"><span>USA</span></a>
+            <a class="album-item flag-paraguay" target="_blank" href="../Paginas-de-cartas/Paraguay/index.html"><span>PARAGUAY</span></a>
+            <a class="album-item flag-australia" target="_blank" href="../Paginas-de-cartas/Australia/index.html"><span>AUSTRALIA</span></a>
+            <a class="album-item flag-turkiye" target="_blank" href="../Paginas-de-cartas/Turquia/index.html"><span>TÜRKİYE</span></a>
+            <a class="album-item flag-germany" target="_blank" href="../Paginas-de-cartas/Alemania/index.html"><span>GERMANY</span></a>
+            <a class="album-item flag-curacao" target="_blank" href="../Paginas-de-cartas/Curazao/index.html"><span>CURACAO</span></a>
+            <a class="album-item flag-cotedivoire" target="_blank" href="../Paginas-de-cartas/Costa de Marfil/index.html"><span>Côte d'Ivoire</span></a>
+            <a class="album-item flag-ecuador" target="_blank" href="../Paginas-de-cartas/Ecuador/index.html"><span>ECUADOR</span></a>
+            <a class="album-item flag-netherlands" target="_blank" href="../Paginas-de-cartas/Países Bajos/index.html"><span>NETHERLANDS</span></a>
+            <a class="album-item flag-japan" target="_blank" href="../Paginas-de-cartas/Japón/index.html"><span>JAPAN</span></a>
+            <a class="album-item flag-sweden" target="_blank" href="../Paginas-de-cartas/Suecia/index.html"><span>SWEDEN</span></a>
+            <a class="album-item flag-tunisia" target="_blank" href="../Paginas-de-cartas/Tunez/index.html"><span>TUNISIA</span></a>
+            <a class="album-item flag-belgium" target="_blank" href="../Paginas-de-cartas/Belgica/index.html"><span>BELGIUM</span></a>
+            <a class="album-item flag-egypt" target="_blank" href="../Paginas-de-cartas/Egypt/index.html"><span>EGYPT</span></a>
+            <a class="album-item flag-iran" target="_blank" href="../Paginas-de-cartas/Irán/index.html"><span>IRAN</span></a>
+            <a class="album-item flag-newzealand" target="_blank" href="../Paginas-de-cartas/Nueva Zelanda/index.html"><span>NEW ZEALAND</span></a>
+            <a class="album-item flag-spain" target="_blank" href="../Paginas-de-cartas/España/index.html"><span>SPAIN</span></a>
+            <a class="album-item flag-capeverde" target="_blank" href="../Paginas-de-cartas/Cabo Verde/index.html"><span>CABO VERDE</span></a>
+            <a class="album-item flag-saudi" target="_blank" href="../Paginas-de-cartas/Arabia Saudi/index.html"><span>SAUDI ARABIA</span></a>
+            <a class="album-item flag-uruguay" target="_blank" href="../Paginas-de-cartas/Uruguay/index.html"><span>URUGUAY</span></a>
+            <a class="album-item flag-france" target="_blank" href="../Paginas-de-cartas/Francia/index.html"><span>FRANCE</span></a>
+            <a class="album-item flag-senegal" target="_blank" href="../Paginas-de-cartas/Senegal/index.html"><span>SENEGAL</span></a>
+            <a class="album-item flag-iraq" target="_blank" href="../Paginas-de-cartas/Irak/index.html"><span>IRAQ</span></a>
+            <a class="album-item flag-norway" target="_blank" href="../Paginas-de-cartas/Noruega/index.html"><span>NORWAY</span></a>
+            <a class="album-item flag-argentina" target="_blank" href="../Paginas-de-cartas/Argentina/index.html"><span>ARGENTINA</span></a>
+            <a class="album-item flag-algeria" target="_blank" href="../Paginas-de-cartas/Algeria/index.html"><span>ALGERIA</span></a>
+            <a class="album-item flag-austria" target="_blank" href="../Paginas-de-cartas/Austria/index.html"><span>AUSTRIA</span></a>
+            <a class="album-item flag-jordan" target="_blank" href="../Paginas-de-cartas/Jordan/index.html"><span>JORDAN</span></a>
+            <a class="album-item flag-portugal" target="_blank" href="../Paginas-de-cartas/Portugal/index.html"><span>PORTUGAL</span></a>
+            <a class="album-item flag-congo" target="_blank" href="../Paginas-de-cartas/Congo/index.html"><span>CONGO DR</span></a>
+            <a class="album-item flag-uzbekistan" target="_blank" href="../Paginas-de-cartas/Uzbekistán/index.html"><span>UZBEKISTAN</span></a>
+            <a class="album-item flag-colombia" target="_blank" href="../Paginas-de-cartas/Colombia/index.html"><span>COLOMBIA</span></a>
+            <a class="album-item flag-england" target="_blank" href="../Paginas-de-cartas/Inglaterra/index.html"><span>ENGLAND</span></a>
+            <a class="album-item flag-croatia" target="_blank" href="../Paginas-de-cartas/Croacia/index.html"><span>CROATIA</span></a>
+            <a class="album-item flag-ghana" target="_blank" href="../Paginas-de-cartas/Ghana/index.html"><span>GHANA</span></a>
+            <a class="album-item flag-panama" target="_blank" href="../Paginas-de-cartas/Panamá/index.html"><span>PANAMA</span></a>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <span>Panini Duel 2026 — proyecto de fan, no oficial</span>
+    </footer>
+
+    <script src="../Base de datos/cartas.js" type="module"></script>
+    <script src="selection.js" type="module"></script>
+
+</body>
+</html>
