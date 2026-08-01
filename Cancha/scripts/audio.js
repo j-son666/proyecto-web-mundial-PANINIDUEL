@@ -1,8 +1,6 @@
-// ── AUDIO (sintetizado, sin archivos externos) ────────────────────
 let audioCtx = null;
 
 function getAudioCtx() {
-    // El navegador exige una interacción del usuario antes de crear/usar el AudioContext
     if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
@@ -10,10 +8,6 @@ function getAudioCtx() {
     return audioCtx;
 }
 
-/**
- * Reproduce un tono simple (o una secuencia de tonos) usando osciladores.
- * notas: array de { freq, dur, delay, type, gain }
- */
 function playNotes(notas) {
     try {
         const ctx = getAudioCtx();
@@ -54,9 +48,9 @@ export const SFX = {
         ? playNotes([
             { freq: 523.25, dur: 0.15 }, { freq: 659.25, dur: 0.15, delay: 0.15 },
             { freq: 783.99, dur: 0.15, delay: 0.30 }, { freq: 1046.5, dur: 0.4, delay: 0.45 }
-          ])
+        ])
         : playNotes([
             { freq: 392, dur: 0.25, type: 'sawtooth' }, { freq: 329.6, dur: 0.25, delay: 0.2, type: 'sawtooth' },
             { freq: 261.6, dur: 0.4, delay: 0.4, type: 'sawtooth' }
-          ]),
+        ]),
 };

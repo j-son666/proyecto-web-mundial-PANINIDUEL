@@ -9,33 +9,30 @@ import { cartasdeRival, renderizarManoRival, resaltarTurnoRival } from './rival.
 import { mostrarComparacionCompleta, limpiarPanelComparacion } from './comparacionPanel.js'
 import { mostrarPantallaFinal } from './pantallaFinal.js'
 
-// ── ESTADO DEL JUEGO ──────────────────────────────────────────────
 const cartasJugador = JSON.parse(localStorage.getItem("listCards"))
 const cartasRival   = cartasdeRival(totalCards, 5);
 
 let rondaActual        = 1;
-let turno               = 'jugador';   // 'jugador' | 'rival'
+let turno               = 'jugador';
 let cartaJugadorActual  = null;
 let cartaRivalActual    = null;
 let puntosJugador       = 0;
 let puntosRival         = 0;
 let atributoDisputa     = null;
 let esperandoAtributo   = false;
-let rondaEnCurso        = false;       // evita doble click en EMPEZAR
+let rondaEnCurso        = false;
 
-// ── INIT ──────────────────────────────────────────────────────────
 function main() {
     inyectarEstilos();
     actualizarSeleccion(cartasJugador, '.hand.player .card-front');
     setAttributes(cartasJugador, ATRIBUTOS, '.hand.player .card-back');
-    renderizarManoRival(cartasRival); // NUEVO: ahora se ven imagen + nombre + atributos de TODAS las cartas del rival
+    renderizarManoRival(cartasRival);
     selectCards();
     actualizarUI();
 }
 
 main();
 
-// ── SELECCIÓN DE CARTA DEL JUGADOR ───────────────────────────────
 function selectCards() {
     document.querySelectorAll('.hand.player .card-back').forEach((el, index) => {
         el.addEventListener('click', () => {
@@ -43,26 +40,19 @@ function selectCards() {
 
             SFX.seleccion();
 
-            // Quitar selección anterior
             document.querySelectorAll('.hand.player .card-slot').forEach(s => {
                 s.classList.remove('active', 'gtc-anim-select');
             });
 
-            // Marcar la nueva
             const slot = el.closest('.card-slot');
             slot.classList.add('active', 'gtc-anim-select');
             cartaJugadorActual = cartasJugador[index];
 
-            // Mostrar en battle area
             actualizarBattleCard(cartaJugadorActual, '.player-bc');
-
-            // NUEVO: apenas eliges tu carta, se actualiza la comparación completa de atributos
-            mostrarComparacionCompleta(cartaJugadorActual, cartaRivalActual, null);
         });
     });
 }
 
-// ── BOTÓN EMPEZAR ─────────────────────────────────────────────────
 function gestionarRonda() {
     if (rondaEnCurso) return;
     if (!cartaJugadorActual) {
@@ -74,17 +64,14 @@ function gestionarRonda() {
     SFX.empezar();
 
     if (turno === 'jugador') {
-        // El jugador elige el atributo
         abrirSelector();
     } else {
-        // El rival elige atributo aleatoriamente
         const atributoRival = ATRIBUTOS[Math.floor(Math.random() * ATRIBUTOS.length)];
         resolverRonda(atributoRival);
     }
 }
 window.gestionarRonda = gestionarRonda;
 
-// ── MODAL ATRIBUTO ────────────────────────────────────────────────
 function abrirSelector() {
     esperandoAtributo = true;
     const modal = document.querySelector('#attr-selector');
@@ -106,28 +93,21 @@ function elegirAtributo(atributo) {
 }
 window.elegirAtributo = elegirAtributo;
 
-// ── RESOLVER RONDA ────────────────────────────────────────────────
 function resolverRonda(atributo) {
     atributoDisputa = atributo;
 
-    // La carta que jugará el rival ya se fijó en actualizarUI() (y se mostró resaltada
-    // en su mano antes de pulsar EMPEZAR). Esto es solo un resguardo por si faltara.
     if (!cartaRivalActual) cartaRivalActual = cartasRival[rondaActual - 1];
 
-    // Mostrar cartas en battle area (con animación de revelado + sonido)
     actualizarBattleCard(cartaJugadorActual, '.player-bc');
     actualizarBattleCard(cartaRivalActual,   '.opponent-bc');
     SFX.revelarCarta();
 
-    // Mostrar atributo en disputa
     document.querySelector('.attr-value').innerHTML = NOMBRES_ATTR_LARGO[atributo] || atributo.toUpperCase();
     document.querySelector('.attr-sub').innerHTML =
         `ELEGIDO POR ${turno === 'jugador' ? 'TI' : 'EL RIVAL'} · RONDA ${rondaActual}`;
 
-    // NUEVO: al pulsar EMPEZAR se ven TODOS los atributos de ambas cartas, no solo el elegido
     mostrarComparacionCompleta(cartaJugadorActual, cartaRivalActual, atributo);
 
-    // Comparar
     const valJugador = cartaJugadorActual[atributo];
     const valRival   = cartaRivalActual[atributo];
 
@@ -158,13 +138,11 @@ function resolverRonda(atributo) {
             SFX.empate();
             bcJugador?.classList.add('gtc-anim-tie');
             bcRival?.classList.add('gtc-anim-tie');
-            // En empate el turno no cambia
         }
 
         mostrarBanner(resultado, tipoBanner);
         animarMarcador();
 
-        // Eliminar carta usada del jugador visualmente
         eliminarCartaUsada();
 
         rondaActual++;
@@ -180,56 +158,43 @@ function resolverRonda(atributo) {
     }, 600);
 }
 
-// ── ACTUALIZAR UI ─────────────────────────────────────────────────
 function actualizarUI() {
-    // NUEVO: se fija de antemano qué carta jugará el rival esta ronda,
-    // y se resalta en su mano ANTES de que el jugador presione EMPEZAR.
     cartaRivalActual = cartasRival[rondaActual - 1] ?? null;
     resaltarTurnoRival(rondaActual);
     limpiarPanelComparacion();
 
-    // Marcador
     document.querySelectorAll('.wins')[0].innerHTML = puntosJugador;
     document.querySelectorAll('.wins')[1].innerHTML = puntosRival;
 
-    // Ronda header
     document.querySelector('.round-info').innerHTML = `RONDA ${rondaActual} / ${TOTAL_RONDAS}`;
 
-    // Turno en botón
     const btn = document.querySelector('.btn-empezar');
     btn.innerHTML = turno === 'jugador' ? 'EMPEZAR (TU TURNO)' : 'EMPEZAR (RIVAL ELIGE)';
 
-    // Pips de ronda
     document.querySelectorAll('.round-pip').forEach((pip, i) => {
         pip.classList.remove('done', 'current');
         if (i < rondaActual - 1)  pip.classList.add('done');
         if (i === rondaActual - 1) pip.classList.add('current');
     });
 
-    // Limpiar battle area
     limpiarBattleCard('.player-bc');
     limpiarBattleCard('.opponent-bc');
     document.querySelector('.attr-value').innerHTML = '—';
     document.querySelector('.attr-sub').innerHTML = `RONDA ${rondaActual}`;
 
-    // NUEVO: la carta del rival de esta ronda ya se muestra en el campo (revelada),
-    // ANTES de que se presione EMPEZAR.
     if (cartaRivalActual) {
         actualizarBattleCard(cartaRivalActual, '.opponent-bc');
     }
-    mostrarComparacionCompleta(cartaJugadorActual, cartaRivalActual, null); // tabla completa, sin resaltar ninguno todavía
 }
 
 function animarMarcador() {
     document.querySelectorAll('.wins').forEach(el => {
         el.classList.remove('gtc-anim-score');
-        // forzar reflow para poder re-disparar la animación
         void el.offsetWidth;
         el.classList.add('gtc-anim-score');
     });
 }
 
-// ── FIN DE JUEGO ──────────────────────────────────────────────────
 function terminarJuego() {
     actualizarUI();
     let titulo, icono, gano;

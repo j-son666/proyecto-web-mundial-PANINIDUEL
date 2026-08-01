@@ -1,4 +1,3 @@
-// ── ESTILOS/ANIMACIONES (inyectados en runtime) ───────────────────
 export function inyectarEstilos() {
     if (document.getElementById('gtc-anim-styles')) return;
     const style = document.createElement('style');
@@ -84,7 +83,6 @@ export function inyectarEstilos() {
         #gtc-banner.gtc-final { background: linear-gradient(135deg,#8e44ad,#5b2c6f); font-size:1.3rem; }
         #gtc-banner.gtc-out   { animation: gtc-banner-out 0.35s ease-in forwards; }
 
-        /* ── Overlay de atributos (jugador y rival) ─────────────── */
         @keyframes gtc-turno-rival-pulse {
             0%, 100% { box-shadow: 0 0 10px 2px rgba(231,76,60,0.5); }
             50%      { box-shadow: 0 0 22px 6px rgba(231,76,60,0.95); }
@@ -113,32 +111,7 @@ export function inyectarEstilos() {
             font-weight: bold;
             animation: gtc-score-bump 0.4s ease-out;
         }
-        /* Overlay generado dinámicamente cuando el markup del rival no trae .card-back */
-        .gtc-rival-overlay {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 6px;
-            background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0));
-            color: #fff;
-            font-size: 0.7rem;
-            pointer-events: none;
-            border-radius: inherit;
-        }
-        .gtc-rival-overlay .card-back-name {
-            font-weight: bold;
-            margin-bottom: 2px;
-            text-align: center;
-        }
-        .gtc-rival-overlay .attr-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 1px 4px;
-        }
 
-        /* ── Panel de comparación completa (al pulsar EMPEZAR) ──── */
         @keyframes gtc-panel-in {
             0%   { opacity: 0; transform: translateY(-8px); }
             100% { opacity: 1; transform: translateY(0); }
@@ -181,7 +154,6 @@ export function inyectarEstilos() {
             font-size: 0.7rem;
         }
 
-        /* ── Pantalla final ──────────────────────────────────────── */
         @keyframes gtc-final-in {
             0%   { opacity: 0; }
             100% { opacity: 1; }

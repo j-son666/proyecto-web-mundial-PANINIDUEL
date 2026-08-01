@@ -1,8 +1,3 @@
-// ── BANNER (reemplaza al alert() bloqueante) ──────────────────────
-/**
- * Muestra un banner animado en vez del alert() bloqueante.
- * tipo: 'win' | 'lose' | 'tie' | 'final'
- */
 export function mostrarBanner(texto, tipo = 'tie', duracionMs = 1400) {
     const anterior = document.getElementById('gtc-banner');
     if (anterior) anterior.remove();

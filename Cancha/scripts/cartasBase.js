@@ -1,4 +1,3 @@
-// ── FUNCIONES BASE: PINTAR CARTAS DEL JUGADOR ─────────────────────
 export function actualizarSeleccion(array, clase) {
     const contenedores = document.querySelectorAll(clase);
     contenedores.forEach(card => card.style.backgroundImage = '');

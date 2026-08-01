@@ -1,6 +1,5 @@
 import { ATRIBUTOS, NOMBRES_ATTR_LARGO } from './constantes.js'
 
-// ── PANEL DE COMPARACIÓN COMPLETA (jugador vs rival) ──────────────
 function asegurarPanelComparacion() {
     let panel = document.getElementById('gtc-stats-panel');
     if (!panel) {
@@ -12,10 +11,6 @@ function asegurarPanelComparacion() {
     return panel;
 }
 
-/**
- * Muestra, al presionar EMPEZAR, TODOS los atributos de la carta del jugador
- * y TODOS los del rival lado a lado, resaltando el atributo en disputa.
- */
 export function mostrarComparacionCompleta(cartaJugadorActual, cartaRivalActual, atributoActivo) {
     const panel = asegurarPanelComparacion();
     if (!cartaJugadorActual || !cartaRivalActual) {
