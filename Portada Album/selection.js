@@ -3,7 +3,7 @@ import {Player, totalCards} from '../Base de datos/cartas.js'
 var seleccionCartas=[]
 
 
-//Creacion de elementos del buscador
+
 totalCards.forEach (function(value, key) {
     const listContainer=document.querySelector("#selection-list")
     const li = document.createElement("li");
@@ -41,7 +41,7 @@ function actualizarSeleccion(array){
     }
 };
 
-//Buscador//
+
 document.addEventListener('keyup', e=>{
     if(e.target.matches('#buscador')){
         document.querySelectorAll('.selection-item').forEach( jugador=>{
@@ -52,7 +52,7 @@ document.addEventListener('keyup', e=>{
     }
 })
 
-//Seleccionar cartas
+
 document.querySelectorAll(".selection-item").forEach(el => {
     el.addEventListener("click", e => {
         const ide = e.currentTarget.getAttribute("id");
@@ -76,7 +76,7 @@ document.querySelectorAll(".selection-item").forEach(el => {
     });
 });
 
-//Deseleccionar cartas 
+
 document.querySelectorAll(".selected-card").forEach(el => {
     el.addEventListener("click", e => {
         const ide = e.currentTarget.getAttribute("id");
@@ -93,7 +93,7 @@ document.querySelectorAll(".selected-card").forEach(el => {
     });
 });
 
-//Botones de acción
+
 document.querySelectorAll(".sel-btn").forEach(btn=>{
     btn.addEventListener("click", e=>{
         const playerSelection=document.querySelector(".player-selection");
