@@ -4,11 +4,12 @@ CÓMO EJECUTAR EL JUEGO
    que los navegadores bloquean si se abren como file://.
 
 2. Corre un servidor local desde la carpeta raíz del proyecto. Por ejemplo:
-   - VS Code: extensión "Live Server" -> clic derecho en portada.html -> "Open with Live Server"
+   - VS Code: extensión "Live Server" -> clic derecho en index.html -> "Open with Live Server"
    - Python: python3 -m http.server 8000
    - Node: npx serve .
 
-3. Abrir en el navegador: Portada Album/portada.html
-   (siempre se entra por acá, nunca directo a cancha.html)
+3. Abre en el navegador el archivo index.html.
+   Este redirige automáticamente a la portada del juego.
+   (Nunca ingreses directamente a cancha.html).
 
 4. Elige 5 cartas y presiona "Modo 1" para empezar a jugar.
