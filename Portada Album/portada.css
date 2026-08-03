@@ -167,8 +167,6 @@ body{
 }
 
 
-/*Estilo hecho por claude*/
-
 .selection-item {
     display: flex;
     align-items: center;
@@ -268,7 +266,6 @@ body{
 .btn--modo1 { background-color: #0a2c6e; border-left: 0.3vw solid yellow; }
 .btn--modo2 { background-color: #0a2c6e; border-left: 0.3vw solid yellow; }
 .btn--modo3 { background-color: #0a2c6e; border-left: 0.3vw solid yellow; }
-/*fIN CLAUDE*/
 
 
 /* ===== NAV ===== */

@@ -11,24 +11,16 @@ body {
   padding: 16px;
 }
 
-/* ── LAYOUT ── */
 .layout {
   display: grid;
-  /* antes 200px 1fr 200px (una sola columna de cartas apiladas).
-     Ahora cada mano es una grilla de 2 columnas, así que ensanchamos
-     las columnas laterales para que las cartas quepan bien en pareja. */
   grid-template-columns: 320px 1fr 320px;
   grid-template-rows: auto auto auto;
-  /* CLAVE: por defecto el grid estira cada celda a la altura de la más alta de su fila.
-     La mano de 5 cartas es mucho más alta que la cancha, así que el campo se estiraba
-     para igualarla. Con align-items: start, cada celda usa solo su altura real. */
   align-items: start;
   gap: 12px;
   max-width: 1300px;
   margin: auto;
 }
 
-/* ── HEADER ── */
 .header {
   grid-column: 1 / -1;
   display: flex;
@@ -55,7 +47,6 @@ body {
   font-size: 0.8rem;
   letter-spacing: 2px;
 }
-/*MODAL*/
 
 #attr-selector {
   display: none;
@@ -124,7 +115,6 @@ body {
   margin-top: 16px;
 }
 
-/* ── SCOREBOARD ── */
 .scoreboard {
   display: flex;
   gap: 24px;
@@ -152,11 +142,7 @@ body {
   font-size: 2rem;
 }
 
-/* ── MANOS ── */
 .hand {
-  /* antes: display:flex; flex-direction:column (una sola columna apilada).
-     Ahora: grilla de 2 columnas x 3 filas (la 5ª carta deja el último
-     hueco vacío). */
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(3, auto);
@@ -172,7 +158,6 @@ body {
   margin-bottom: 4px;
 }
 
-/* ── CARD SLOT ── */
 .card-slot {
   width: 100%;
   aspect-ratio: 2.5 / 3.5;
@@ -234,10 +219,6 @@ body {
   letter-spacing: 1px;
 }
 
-
-
-
-/*FLIPCARD*/
 .card-slot {
     perspective: 1000px;
     background: none !important;
@@ -318,7 +299,6 @@ body {
     padding-bottom: 4px;
 }
 
-/* Cartas del rival */
 .hand.opponent .card-slot {
   background: rgba(180, 10, 40, 0.25);
   border-color: rgba(255, 255, 255, 0.08);
@@ -328,7 +308,6 @@ body {
   border-color: rgba(255, 80, 80, 0.5);
 }
 
-/* ── CAMPO ── */
 .field {
   display: flex;
   flex-direction: column;
@@ -353,11 +332,6 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* Antes: justify-content: space-between + min-height fijo → como .pitch se estira
-     para llenar toda la altura del campo, ese espacio libre se repartía entre
-     TODOS los hijos (incluyendo battle-area / atributo / botón), separándolos mucho.
-     Ahora: agrupamos esos tres pegados arriba con un gap chico, y solo field-bottom
-     se empuja al fondo (ver .field-bottom { margin-top: auto }). */
   justify-content: flex-start;
   padding: 14px 12px;
   gap: 16px;
@@ -365,7 +339,6 @@ body {
   overflow: visible;
 }
 
-/* línea de medio campo */
 .pitch::before {
   content: '';
   position: absolute;
@@ -377,7 +350,6 @@ body {
   transform: translateY(-50%);
 }
 
-/* círculo central */
 .pitch::after {
   content: '';
   position: absolute;
@@ -402,26 +374,25 @@ body {
   z-index: 1;
 }
 
-/* ── ZONAS CAMPO ── */
 .field-top,
 .field-bottom {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px; /* antes 6px */
+  gap: 3px;
   z-index: 2;
   width: 100%;
 }
 
 .field-owner-label {
   color: rgba(255, 255, 255, 0.25);
-  font-size: 0.6rem; /* antes 0.65rem */
+  font-size: 0.6rem;
   letter-spacing: 3px;
 }
 
 .goal-area {
   width: 55%;
-  height: 18px; /* antes 28px */
+  height: 18px;
   border: 1.5px solid rgba(255, 255, 255, 0.2);
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.15);
@@ -432,21 +403,20 @@ body {
 
 .goal-area span {
   color: rgba(255, 255, 255, 0.2);
-  font-size: 0.6rem; /* antes 0.65rem */
+  font-size: 0.6rem;
   letter-spacing: 2px;
 }
 
-/* ── ÁREA DE BATALLA ── */
 .battle-area {
   display: flex;
-  gap: 24px; /* más espacio, cartas más grandes */
+  gap: 24px;
   align-items: center;
   justify-content: center;
   z-index: 2;
 }
 
 .battle-card {
-  width: 170px; /* antes 140px */
+  width: 170px;
   aspect-ratio: 2.5 / 3.5;
   background: rgba(0, 0, 0, 0.5);
   border: 2px dashed rgba(255, 255, 255, 0.25);
@@ -477,7 +447,7 @@ body {
 
 .bc-icon {
   color: rgba(255, 100, 100, 0.4);
-  font-size: 3rem; /* antes 2.6rem, acorde a la carta más grande */
+  font-size: 3rem;
 }
 
 .bc-icon--player {
@@ -486,40 +456,38 @@ body {
 
 .vs-badge {
   color: #fff;
-  font-size: 1.6rem; /* antes 1.8rem */
+  font-size: 1.6rem;
   opacity: 0.5;
   letter-spacing: 2px;
 }
 
-/* ── ATRIBUTO ── */
 .attr-display {
   background: rgba(0, 0, 0, 0.55);
   border: 1.5px solid rgba(255, 255, 0, 0.3);
   border-radius: 10px;
-  padding: 6px 16px; /* antes 10px 18px */
+  padding: 6px 16px;
   text-align: center;
   min-width: 220px;
 }
 
 .attr-label {
   color: rgba(255, 255, 255, 0.45);
-  font-size: 0.65rem; /* antes 0.7rem */
+  font-size: 0.65rem;
   letter-spacing: 3px;
 }
 
 .attr-value {
   color: yellow;
-  font-size: 1.3rem; /* antes 1.6rem */
+  font-size: 1.3rem;
   letter-spacing: 2px;
 }
 
 .attr-sub {
   color: rgba(255, 255, 255, 0.3);
-  font-size: 0.6rem; /* antes 0.65rem */
+  font-size: 0.6rem;
   letter-spacing: 2px;
 }
 
-/* ── RONDAS ── */
 .round-strip {
   grid-column: 1 / -1;
   display: flex;
@@ -550,16 +518,15 @@ body {
   background: rgba(255, 255, 0, 0.5);
 }
 
-
 .btn-empezar {
   background: yellow;
   border: none;
   border-radius: 8px;
   color: #0a1a6b;
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.15rem; /* antes 1.4rem */
+  font-size: 1.15rem;
   letter-spacing: 4px;
-  padding: 8px 26px; /* antes 12px 32px */
+  padding: 8px 26px;
   cursor: pointer;
   transition: background 0.15s, transform 0.1s;
   z-index: 2;
@@ -574,7 +541,6 @@ body {
   transform: scale(0.97);
 }
 
-/* ── PANEL DE REGLAS (ocupa el espacio libre de la cancha) ── */
 .rules-panel {
   flex: 1;
   width: 100%;

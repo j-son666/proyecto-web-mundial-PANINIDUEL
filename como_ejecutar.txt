@@ -1,0 +1,14 @@
+CÓMO EJECUTAR EL JUEGO
+
+1. No abras los archivos .html con doble clic. El proyecto usa módulos JS
+   que los navegadores bloquean si se abren como file://.
+
+2. Corre un servidor local desde la carpeta raíz del proyecto. Por ejemplo:
+   - VS Code: extensión "Live Server" -> clic derecho en portada.html -> "Open with Live Server"
+   - Python: python3 -m http.server 8000
+   - Node: npx serve .
+
+3. Abrir en el navegador: Portada Album/portada.html
+   (siempre se entra por acá, nunca directo a cancha.html)
+
+4. Elige 5 cartas y presiona "Modo 1" para empezar a jugar.
